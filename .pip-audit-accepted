@@ -1,0 +1,8 @@
+# Advisories accepted for this repo, read by the shared CI (local-first-common
+# python-ci.yml) and by personal-infra's repo-health-run.
+# One ID per line, with the reason. Remove a line once a fixed release exists.
+#
+# Pillow (no fixed release as of 2026-12-28, latest is 13.0.0). ImageMath integer
+# divide and modulo crash the process on INT32_MIN with a -1 operand. This repo
+# never calls PIL.ImageMath, so the code path does not run.
+CVE-2026-137940  # ImageMath divide/modulo crash (ImageMath not used here)
